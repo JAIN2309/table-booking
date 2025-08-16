@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'HEADER.css' %}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        li.pan{
+			font-size: 34px;
+			color:white;
+			padding-right: 500px;
+			font-family: Comic Sans Ms;
+		}
+		li.pan :active{
+			background-color: black;
+			color: white		;
+		}
+		
+    </style>
+</head>
+<body>
+	<header>
+	<nav>
+		<div ></div>
+		     <ul>
+				<img src="{% static 'images/barbershoplogo.png' %}" alt="Logo" style="height: 90px; width: 300px;"/>
+				
+		     	<li class="pan"><a href="/USER_INDEX" style="text-decoration: none; font-size: 30px;"></a></li>
+			     <li><a href="/ADMIN_INDEX">Home</a></li>
+			     <li><a href="#">Users</a>
+                    <ul class="dropdown">
+                        <li><a href="/VIEW_USER">View User's</a></li>
+                        <li><a href="/VIEW_USER_FEEDBACK">View User's Feedbacks</a></li>
+                    </ul>
+                </li>
+			     <li><a href="#">BARBERS</a>
+				 <ul class="dropdown">
+				 <li><a href="/ADD_SHOP_DETAILS">VIEW Shops</a></li>
+                 <li><a href="/all_appointments/">View Appointements</a></li>
+				 </ul>
+				 </li>
+				 <li><a href="{% url 'logout' %}">Signin/Signout</a></li>  
+		     </ul>
+    </nav>
+</header><br><br>
+</body>
+</html>

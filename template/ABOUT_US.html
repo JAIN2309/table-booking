@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Team Section</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{% static 'ABOUT.css' %}">  
+  </head>
+  <body>
+    {% include 'HEADER.html' %}
+    <br><br>
+    <section>
+      
+  <div class="about-section">
+  <h1 style="color: yellow;">About Us Page</h1><br><br>
+  
+  <p>👇 Listening is also available 👇</p>
+</div>
+<center>
+<textarea hidden>
+
+  Your Go-To Platform for Expert Haircuts
+
+  Welcome to BarberBooker
+At BarberBooker, we believe that finding the right barber should be as easy and enjoyable as getting a great haircut. Our platform is designed to connect you with top barbers in your area, ensuring you get the perfect cut and style every time.  Our Mission
+
+Our mission is to simplify the barber booking process and enhance your grooming experience. Whether you’re looking for a classic trim, a stylish new look, or expert grooming advice, BarberBooker is here to make it happen effortlessly. We strive to create a seamless and personalized experience for every client.
+What We Offer
+Easy Booking: Schedule your barber appointments with just a few clicks, anytime and anywhere.
+Top Barbers: Discover highly-rated barbers with the skills and styles to match your preferences.
+Client Reviews: Read real reviews from other clients to ensure you’re choosing the right barber.
+Customizable Services: Find barbers who offer a range of services from haircuts to shaves and grooming treatments.
+
+Our Team
+Our dedicated team is passionate about making your grooming experience exceptional. From curating the best barbers to providing top-notch customer support, we’re here to ensure your satisfaction. If you have any questions or need assistance, we’re always ready to help.
+Join Our Community
+We invite you to explore BarberBooker and experience the ease of finding and booking with the best barbers. Whether you’re a regular or new to the barber scene, BarberBooker is your go-to platform for all your grooming needs.
+Why Choose Us?
+At BarberBooker, we prioritize your convenience and satisfaction. We partner with skilled and trusted barbers to provide you with a superior grooming experience. Our commitment extends beyond just appointments—we’re here to support you in looking and feeling your best.
+Thank you for choosing BarberBooker—where great grooming begins!
+      </textarea>
+      <button>Listen</button>
+</center>
+<br>
+<div class="about-section1">
+  <h2><i class="fa fa-paw" style="color:red"></i> Welcome to Paws and Tails Pet Shop <i class="fa fa-paw" style="color:red"></i> </h2><br>
+<p>At Paws and Tails, we believe that pets are family. Founded with a passion for animals and a commitment to providing the best for our furry, feathered, and finned friends, our pet shop is your one-stop destination for everything your pets need.</p>
+<br>
+<h3 style="color: yellow;">Our Mission</h3>
+<li>Our mission is to create a loving environment where pet owners can find quality products, expert advice, and the perfect companions. Whether you’re looking for a playful puppy, a loyal cat, vibrant fish, or cheerful birds, we’re here to help you every step of the way.</li>
+<br>
+<h3 style="color: yellow;">What We Offer</h3>
+<li>Dogs & Cats: We provide a variety of breeds, ensuring you find the perfect match for your family. Our pets are healthy, happy, and raised with love.</li>
+<li>Fish: Dive into our stunning selection of freshwater and saltwater fish. From colorful bettas to majestic angelfish, we have something for every aquarium enthusiast.</li>
+<li>Birds: Explore our range of beautiful birds, from playful parakeets to charming cockatiels. Each bird is cared for with the utmost attention to ensure they are ready to join your home.</li>
+<li>Supplies & Accessories: We stock high-quality food, toys, grooming supplies, and habitats to keep your pets healthy and happy.</li>
+<br>
+<h3 style="color: yellow;">Our Team</h3>
+<li>Our knowledgeable and friendly staff are passionate about pets and dedicated to providing personalized service. We’re always here to answer your questions and share tips on pet care.</li>
+<br>
+<h3 style="color: yellow;">Why Choose Us?</h3>
+<li>At Paws and Tails, we prioritize the well-being of our animals and customers. We work with reputable breeders and suppliers to ensure the highest standards of care. Our commitment to community extends beyond our shop, as we actively support local shelters and rescue organizations.</li>
+<br>
+<h3 style="color: yellow;">Join Our Family</h3>
+<li>We invite you to visit us and experience the Paws and Tails difference. Whether you’re a seasoned pet owner or a first-time buyer, we’re here to help you find the perfect companion and all the supplies you need to keep them happy and healthy.</li>
+<br><br>
+<center>
+  <h3><i class="fa fa-paw" style="color:red"></i> Thank you for choosing Paws and Tails Pet Shop—where every tail tells a story !! <i class="fa fa-paw" style="color:red"></i></h3>
+</center>
+</div>
+</div>
+
+     <br><br><br><br> <div class="row">
+        <h1 style="color: yellow;">Our Team</h1>
+      </div>
+      <div class="row">
+        <!-- Column 1-->
+        <div class="column">
+          <div class="card">
+            <div class="img-container">
+              <img src="{% static 'images/KRISH.jpg' %}"/>
+            </div>
+            <h3>Jain Krish</h3>
+            <p>Back-end</p>
+            <div class="icons">
+              <a href="https://www.instagram.com/allabout_krish23/">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      
+      </div>
+    </section>
+    <script>
+const textarea = document.querySelector("textarea");
+const button = document.querySelector("button");
+let isSpeaking = true;
+
+const textToSpeech = () => {
+  const synth = window.speechSynthesis;
+  const text = textarea.value;
+
+  if (!synth.speaking && text) {
+    const utternace = new SpeechSynthesisUtterance(text);
+    synth.speak(utternace);
+  }
+
+  if (text.length > 50) {
+    if (synth.speaking && isSpeaking) {
+      button.innerText = "Pause";
+      synth.resume();
+      isSpeaking = false;
+    } else {
+      button.innerText = "Resume";
+      synth.pause();
+      isSpeaking = true;
+    }
+  } else {
+    isSpeaking = false;
+    button.innerText = "Speaking";
+  }
+};
+button.addEventListener("click", textToSpeech);
+    </script>
+  </body>
+</html>

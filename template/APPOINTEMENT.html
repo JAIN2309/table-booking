@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles for the table */
+        .table-custom {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .table-custom th {
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+
+        .table-custom tbody tr:nth-child(odd) {
+            background-color: #f2f2f2;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .img-thumbnail {
+            border-radius: .25rem;
+        }
+
+        .action-buttons button {
+            margin: 0 2px;
+        }
+    </style>
+    <title>Barber Shops</title>
+</head>
+<body>
+
+<section class="container mt-4">
+    <h1 class="mb-4">Barber Shops</h1>
+    <div class="mb-4">
+        <h4>Total Barber Shops: {{ shops|length }}</h4>
+    </div>
+
+    <!-- Table to display barber shops -->
+    <table class="table table-custom">
+        <thead>
+            <tr>
+                <th>SERIAL NUMBER</th>
+                <th>Shop Name</th>
+                <th>Shop Contact Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Opening Time Of Shop</th>
+                <th>Closing Time Of Shop</th>
+                <th>Days Open</th>
+                <th>Shop Image</th>
+                <th>Interior Image</th>
+                <th>Owner Image</th>
+                <th>Visiting Card</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for shop in shops %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ shop.shop_name }}</td>
+                    <td>{{ shop.contact_number }}</td>
+                    <td>{{ shop.owner_email  }}</td>
+                    <td>{{ shop.shop_address }}</td>
+                    <td>{{ shop.opening_time }}</td>
+                    <td>{{ shop.closing_time }}</td>
+                    <td>
+                        {% if shop.days_open %}
+                            <ul class="list-unstyled">
+                                {% for day in shop.days_open %}
+                                    <li>{{ day }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            Not Specified
+                        {% endif %}
+                    </td>
+                    <td>
+                        <img src="{{ shop.shop_image.url }}" alt="{{ shop.shop_name }} - Shop Image" class="img-thumbnail" style="max-width: 100px;">
+                    </td>
+                    <td>
+                        <img src="{{ shop.shop_interior_image.url }}" alt="{{ shop.shop_name }} - Interior Image" class="img-thumbnail" style="max-width: 100px;">
+                    </td>
+                    <td>
+                        <img src="{{ shop.shop_owner_image.url }}" alt="{{ shop.shop_name }} - Owner Image" class="img-thumbnail" style="max-width: 100px;">
+                    </td>
+                    <td>
+                        {% if shop.visiting_card_image %}
+                            <img src="{{ shop.visiting_card_image.url }}" alt="{{ shop.shop_name }} - Visiting Card Image" class="img-thumbnail" style="max-width: 100px;">
+                        {% else %}
+                            No Visiting Card
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'book_appointment' shop.id %}" class="btn btn-primary">Book Appointment</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="11" class="text-center">No barber shops found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+</body>
+</html>

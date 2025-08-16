@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+	{% include 'HEADER.html' %}
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #121212; /* Dark background for better contrast */
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            background: linear-gradient(135deg, #fdd835, #fbc02d); /* Bright yellow gradient */
+            border-radius: 12px;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.1), /* Subtle shadow for depth */
+                0 10px 20px rgba(0, 0, 0, 0.2), /* Stronger shadow for better separation */
+                0 20px 30px rgba(0, 0, 0, 0.3); /* Deep shadow for highlighting */
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            color: #212121; /* Dark color for text to contrast with yellow */
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 70%);
+            border-radius: 12px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .card p {
+            margin: 15px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .card p strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #212121; /* Dark text for labels to ensure readability */
+        }
+        .card p span {
+            color: #000; /* Black color for text values */
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        {% if last_entry %}
+            <p><strong>User-Name:</strong> <span>{{ last_entry.username }}</span></p>
+            <p><strong>Email:</strong> <span>{{ last_entry.email }}</span></p>
+            <!-- <p><strong>Entry:</strong> <span>{{ last_entry.entry_text }}</span></p>
+            <p><strong>Timestamp:</strong> <span>{{ last_entry.timestamp }}</span></p> -->
+        {% else %}
+            <p>No entries found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

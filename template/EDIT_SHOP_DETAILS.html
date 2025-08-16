@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .img-thumbnail {
+            max-width: 150px;
+            height: auto;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .image-container {
+            margin-bottom: 20px;
+        }
+        .hidden-url {
+            display: none;
+        }
+    </style>
+    <title>Edit Shop</title>
+</head>
+<body>
+<section class="container mt-4">
+    <h1 class="mb-4">Edit Barber Shop</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        
+        <!-- Display current shop image -->
+        <div class="image-container mb-3">
+            <label for="shop_image" class="form-label">Shop Image:</label>
+            {% if shop.shop_image %}
+                <img src="{{ shop.shop_image.url }}" alt="Shop Image" class="img-thumbnail">
+                <input type="hidden" name="existing_shop_image" value="{{ shop.shop_image.url }}" class="hidden-url">
+            {% endif %}
+            {{ form.shop_image.label_tag }}
+            {{ form.shop_image }}
+        </div>
+        
+        <!-- Display current shop interior image -->
+        <div class="image-container mb-3">
+            <label for="shop_interior_image" class="form-label">Shop Interior Image:</label>
+            {% if shop.shop_interior_image %}
+                <img src="{{ shop.shop_interior_image.url }}" alt="Shop Interior Image" class="img-thumbnail">
+                <input type="hidden" name="existing_shop_interior_image" value="{{ shop.shop_interior_image.url }}" class="hidden-url">
+            {% endif %}
+            {{ form.shop_interior_image.label_tag }}
+            {{ form.shop_interior_image }}
+        </div>
+        
+        <!-- Display current shop owner image -->
+        <div class="image-container mb-3">
+            <label for="shop_owner_image" class="form-label">Shop Owner Image:</label>
+            {% if shop.shop_owner_image %}
+                <img src="{{ shop.shop_owner_image.url }}" alt="Shop Owner Image" class="img-thumbnail">
+                <input type="hidden" name="existing_shop_owner_image" value="{{ shop.shop_owner_image.url }}" class="hidden-url">
+            {% endif %}
+            {{ form.shop_owner_image.label_tag }}
+            {{ form.shop_owner_image }}
+        </div>
+        
+        <!-- Display current visiting card image -->
+        <div class="image-container mb-3">
+            <label for="visiting_card_image" class="form-label">Visiting Card Image (optional):</label>
+            {% if shop.visiting_card_image %}
+                <img src="{{ shop.visiting_card_image.url }}" alt="Visiting Card Image" class="img-thumbnail">
+                <input type="hidden" name="existing_visiting_card_image" value="{{ shop.visiting_card_image.url }}" class="hidden-url">
+            {% endif %}
+            {{ form.visiting_card_image.label_tag }}
+            {{ form.visiting_card_image }}
+        </div>
+
+        <!-- Include other form fields -->
+        {{ form.shop_name.label_tag }}
+        {{ form.shop_name }}
+        {{ form.contact_number.label_tag}}
+        {{ form.contact_number }}
+        {{ form.owner_email.label_tag}}
+        {{ form.owner_email }}
+        {{ form.shop_address.label_tag }}
+        {{ form.shop_address }}
+        {{ form.opening_time.label_tag }}
+        {{ form.opening_time }}
+        {{ form.closing_time.label_tag }}
+        {{ form.closing_time }}
+        {{ form.days_open.label_tag }}
+        {{ form.days_open }}
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'ADD_SHOP_DETAILS' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</section>
+</body>
+</html>

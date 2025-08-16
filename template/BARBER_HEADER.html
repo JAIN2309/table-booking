@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'HEADER.css' %}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        li.pan{
+			font-size: 34px;
+			color:red;
+			padding-right: 365px;
+			font-family: Comic Sans Ms;
+		}
+		li.pan :active{
+			background-color: black;
+			color: white		;
+		}
+    </style>
+</head>
+<body>
+	<header>
+	<nav>
+		<div ></div>
+		     <ul>
+		     <li><a href="/USER_INDEX">Home</a></li>
+			     <li><a href="/ABOUT_US">About us</a></li>
+			     <li><a href="/CONTACT_US">Contact us</a></li>
+			     <li><a href="#">VIEW Details</a>
+				 <ul class="dropdown">
+				 <li><a href="/barber_appointments">My Appointements </a></li>
+				 </ul>
+				 </li>
+				 <li><a href="#">Profile</a>
+				 <ul class="dropdown">
+				 <li><a href="/USER_PROFILE">My Profile</a></li>
+				 <li><a href="{% url 'logout' %}">Signin/Signout</a></li>
+				 </ul>
+				 </li>  
+		     </ul>
+    </nav>
+</header><br><br>
+</body>
+</html>

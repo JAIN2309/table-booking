@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Users</title>
+    <link rel="stylesheet" href="{% static 'VIEW_USER.css' %}">
+</head>
+<body>
+
+    {% include 'ADMIN_HEADER.html' %}
+    <br><br><br><br>
+    <h1><span style="color: yellow;">Users</span></h1><br>
+    <table class="container">
+        <thead>
+            <tr>
+                <th>SERIAL NUMBER</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>DATE OF ACCOUNT CREATION</th>
+                <th>LAST LOGIN DATE & TIME </th> 
+            
+            </tr>
+        </thead>
+        <tbody style="text-align: left;">
+            {% for user in users %}
+           
+  
+            
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.date_joined|date:"D, d M Y H:i:s" }}</td>
+                <td>{{ user.last_login|date:"D, d M Y H:i:s"}}</td>
+                
+            </tr>
+            {% endfor %}
+            
+        </tbody>
+    </table>
+</body>
+</html> 

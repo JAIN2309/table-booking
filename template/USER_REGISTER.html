@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'USER_REGISTER.css' %}" rel="stylesheet">
+    <title>USER REGISTER</title>
+</head>
+<body>
+
+<section class="container">
+    <div class="card shadow">
+        <header class="card-header">Register</header>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Full name" required class="form-control"/>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Email address" required class="form-control"/>
+            </div>
+            <div class="form-group">
+                <label for="role">Select Role:</label>
+                <select name="role" id="role" class="form-select" required>
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="USER">User</option>
+                    <option value="BARBER">Barber</option>
+                </select>
+            </div>
+            <div class="form-group password-container">
+                <input type="password" id="password" name="password" placeholder="Enter New Password" required class="form-control"/>
+                <button type="button" id="togglePassword" class="btn btn-outline-secondary">Show</button>
+            </div>
+            <div class="form-group password-container">
+                <input type="password" id="confirmPassword" name="rpassword" placeholder="Re-enter Password" required class="form-control"/>
+                <button type="button" id="toggleConfirmPassword" class="btn btn-outline-secondary">Show</button>
+            </div>
+            <input type="submit" value="Signup" class="btn btn-primary w-100"/>
+            <div id="passwordValidation" class="password-validation mt-3">
+                <div id="length" class="validation-item">
+                    <input type="checkbox" disabled/> 8-25 characters
+                </div>
+                <div id="uppercase" class="validation-item">
+                    <input type="checkbox" disabled/> One uppercase letter
+                </div>
+                <div id="lowercase" class="validation-item">
+                    <input type="checkbox" disabled/> One lowercase letter
+                </div>
+                <div id="number" class="validation-item">
+                    <input type="checkbox" disabled/> One number
+                </div>
+                <div id="special" class="validation-item">
+                    <input type="checkbox" disabled/> One special character
+                </div>
+                <div id="match" class="validation-item">
+                    <input type="checkbox" disabled/> Passwords match
+                </div>
+            </div>
+        </form>
+        <div id="errorMessageContainer" class="error-container" style="display: none;">
+            <div id="errorMessage" class="alert alert-danger" role="alert"></div>
+        </div>
+        <div class="card-footer">
+            <a href="{% url 'USER_LOGIN' %}">Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+
+<script>
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        var passwordField = document.getElementById('password');
+        var type = passwordField.type === 'password' ? 'text' : 'password';
+        passwordField.type = type;
+        this.textContent = type === 'password' ? 'Show' : 'Hide';
+    });
+
+    document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+        var confirmPasswordField = document.getElementById('confirmPassword');
+        var type = confirmPasswordField.type === 'password' ? 'text' : 'password';
+        confirmPasswordField.type = type;
+        this.textContent = type === 'password' ? 'Show' : 'Hide';
+    });
+
+    function validatePassword() {
+        var password = document.getElementById('password').value;
+        var confirmPassword = document.getElementById('confirmPassword').value;
+
+        var lengthValid = password.length >= 8 && password.length <= 25;
+        var uppercaseValid = /[A-Z]/.test(password);
+        var lowercaseValid = /[a-z]/.test(password);
+        var numberValid = /[0-9]/.test(password);
+        var specialValid = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+        var matchValid = password === confirmPassword;
+
+        document.getElementById('length').classList.toggle('valid', lengthValid);
+        document.getElementById('uppercase').classList.toggle('valid', uppercaseValid);
+        document.getElementById('lowercase').classList.toggle('valid', lowercaseValid);
+        document.getElementById('number').classList.toggle('valid', numberValid);
+        document.getElementById('special').classList.toggle('valid', specialValid);
+        document.getElementById('match').classList.toggle('valid', matchValid);
+
+        document.getElementById('length').querySelector('input').checked = lengthValid;
+        document.getElementById('uppercase').querySelector('input').checked = uppercaseValid;
+        document.getElementById('lowercase').querySelector('input').checked = lowercaseValid;
+        document.getElementById('number').querySelector('input').checked = numberValid;
+        document.getElementById('special').querySelector('input').checked = specialValid;
+        document.getElementById('match').querySelector('input').checked = matchValid;
+    }
+
+    document.getElementById('password').addEventListener('input', validatePassword);
+    document.getElementById('confirmPassword').addEventListener('input', validatePassword);
+
+    function handleErrorMessages() {
+        var errorMessages = document.querySelectorAll('.alert');
+        var errorMessageContainer = document.getElementById('errorMessageContainer');
+
+        if (errorMessages.length > 0) {
+            var errorMessageText = '';
+            errorMessages.forEach(function (message) {
+                errorMessageText += message.innerHTML + '<br>';
+            });
+
+            var errorMessage = document.getElementById('errorMessage');
+            errorMessage.innerHTML = errorMessageText;
+            errorMessageContainer.style.display = 'block';
+
+           
+        }
+    }
+
+    // Call the function to handle error messages and refresh
+    handleErrorMessages();
+</script>
+</body>
+</html>
