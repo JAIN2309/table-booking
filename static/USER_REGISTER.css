@@ -1,0 +1,215 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(#06491d 0%, #794109 35%, #ffe600 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px; /* Added padding to accommodate error messages */
+}
+
+.card {
+  background: rgb(255, 0, 179); /* Updated card color */
+  border-radius: 15px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  height: 600px; /* Fixed height */
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  overflow: hidden; /* Prevent scrolling within the card */
+  position: relative; /* For positioning the error message */
+}
+
+.card-header {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+input {
+  background: #fff;
+  padding: 10px;
+  outline: none;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  color: #333;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+button {
+  background-color: #063349; /* Dark blue for the button */
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+  background-color: #030a1a; /* Darker blue on hover */
+  transform: scale(1.05); /* Slightly enlarge the button on hover */
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input[type="password"] {
+  padding-right: 80px;
+}
+
+.password-container button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.password-validation {
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: left; /* Aligns text to the left */
+}
+
+.validation-item {
+  display: flex;
+  align-items: center;
+  margin: 5px 0;
+  color: #fff; /* White text for better visibility */
+  transition: color 0.3s;
+}
+
+.validation-item input[type="checkbox"] {
+  margin-right: 10px;
+  width: 20px; /* Adjusted size for better visibility */
+  height: 20px; /* Adjusted size for better visibility */
+  accent-color: #fff; /* White color for the checkbox */
+  cursor: pointer;
+}
+
+.valid {
+  color: #32CD32; /* Lime green for valid items */
+}
+
+.valid input[type="checkbox"] {
+  accent-color: #32CD32; /* Lime green when valid */
+}
+
+.invalid {
+  color: #FF6347; /* Tomato red for invalid items */
+}
+
+.invalid input[type="checkbox"] {
+  accent-color: #FF6347; /* Tomato red when invalid */
+}
+
+input:disabled {
+  cursor: not-allowed;
+}
+
+/* Styling for login link */
+.card-footer {
+  margin-top: 20px;
+}
+
+.card-footer a {
+  display: inline-block;
+  background-color: #007bff; /* Bootstrap primary color */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.card-footer a:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+  transform: scale(1.05); /* Slightly enlarge the link on hover */
+}
+
+/* Error message container */
+.error-container {
+  position: absolute;
+  top: 100%; /* Position below the card */
+  left: 0;
+  width: 100%;
+  background: rgba(255, 0, 0, 0.8); /* Red background with opacity */
+  color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  margin-top: 10px; /* Space between card and error message */
+  display: none; }
+  /* ... existing code ... */
+
+/* Custom styling for the select dropdown */
+.form-select {
+  background-color: #fff; /* White background */
+  color: #333; /* Text color */
+  border: 1px solid #ccc; /* Light grey border */
+  border-radius: 8px; /* Rounded corners */
+  padding: 10px; /* Padding similar to text inputs */
+  font-size: 16px; /* Font size to match text inputs */
+  width: 100%; /* Full width */
+  box-shadow: none; /* Remove default shadow */
+  transition: border-color 0.15s ease-in-out; /* Smooth transition for border color */
+  -webkit-appearance: none; /* For WebKit browsers */
+  -moz-appearance: none; /* For Firefox */
+  appearance: none; /* For other browsers */
+}
+
+/* Focus state for form fields */
+.form-select:focus {
+  border-color: #007bff; /* Blue border on focus */
+  outline: none; /* Remove default outline */
+  box-shadow: none; /* Remove default shadow on focus */
+}
+
+/* Custom dropdown arrow */
+.form-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 10px; /* Position the arrow to the right */
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #333; /* Arrow color */
+  transform: translateY(-50%);
+  pointer-events: none; /* Ensure the arrow does not block interactions */
+}
+
+/* ... existing code ... */

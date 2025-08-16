@@ -1,0 +1,127 @@
+/* Reset some basic styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure full height */
+html, body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Center the card container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  background: linear-gradient(#06491d 0%, #794109 35%, #ffe600 100%);
+}
+
+/* Styling for the card */
+.box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.card {
+  background: rgb(255, 0, 179);
+  border-radius: 15px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.card-header {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* Error container styling */
+.error-container {
+  margin-bottom: 15px;
+}
+
+.alert {
+  margin-bottom: 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Form and button styles */
+.card-form .form-group {
+  margin-bottom: 15px;
+}
+
+.card-form input {
+  background: #fff;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  color: #333;
+  font-size: 16px;
+}
+
+.card-form button {
+  background-color: #063349;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.card-form button:hover {
+  background-color: #030a1a;
+  transform: scale(1.05);
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input[type="password"] {
+  padding-right: 80px;
+}
+
+.password-container button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Styling for links */
+.forgot-password {
+  color: #fff;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.button1 {
+  display: inline-block;
+  background-color: #007bff;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.button1:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
